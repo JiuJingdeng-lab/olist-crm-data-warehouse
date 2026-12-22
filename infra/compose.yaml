@@ -1,0 +1,31 @@
+x-base: &base
+  image: apache/hadoop:3.4.2
+  entrypoint: ["/bin/bash","-ec"]
+  environment:
+    HADOOP_HEAPSIZE_MAX: "384"
+  mem_limit: 900m
+services:
+  namenode:
+    <<: *base
+    hostname: namenode
+    ports: ["127.0.0.1:9870:9870"]
+    volumes:
+      - nn:/tmp
+      - ./core.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./hdfs.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+    command:
+      - |
+        test -f /tmp/hadoop-hadoop/dfs/name/current/VERSION
+        exec hdfs namenode
+  datanode:
+    <<: *base
+    hostname: datanode
+    depends_on: [namenode]
+    volumes:
+      - dn:/tmp
+      - ./core.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./hdfs.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+    command: ["exec hdfs datanode"]
+volumes:
+  nn: {}
+  dn: {}
