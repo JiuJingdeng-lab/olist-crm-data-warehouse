@@ -19,5 +19,8 @@ venv/
 # 运行日志
 *.log
 
+# Local dashboard export (aggregated project data)
+dashboard/data.js
+
 # Jupyter临时文件
 .ipynb_checkpoints/

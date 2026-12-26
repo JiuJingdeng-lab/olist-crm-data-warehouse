@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Olist 商家 CRM · 数据工作台</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">O</span><div><strong>OLIST</strong><small>商家 CRM 数仓</small></div></div>
+      <div class="side-label">数据工作台</div>
+      <nav aria-label="报表导航" id="navigation">
+        <button class="nav-item selected" data-page="overview" aria-current="page"><span>◫</span> 经营概览</button>
+        <button class="nav-item" data-page="channels"><span>◉</span> 渠道获客</button>
+        <button class="nav-item" data-page="sales"><span>▥</span> 销售成交</button>
+        <button class="nav-item" data-page="activation"><span>◇</span> 商家激活</button>
+        <button class="nav-item" data-page="operation"><span>↗</span> 经营与留存</button>
+      </nav>
+      <div class="side-note"><strong>公开样本 · 本地演示</strong><p>离线读取已生成的数仓汇总，不连接外部服务。</p></div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">OLIST / MERCHANT ANALYTICS</div><h1 id="page-title">经营概览</h1><p class="subtitle" id="page-subtitle">从获客到经营，查看同一统计日的关键指标。</p></div>
+        <label class="date-control"><span>统计截止日</span><select id="date-select" aria-label="统计截止日"></select></label>
+      </header>
+      <div class="notice" role="note"><span class="notice-icon">i</span><div><strong>交易覆盖边界尚未确认</strong><span id="boundary-note">激活、经营与留存仅作口径演示，不能视为正式业务结果。</span></div></div>
+      <div id="empty" class="empty" hidden><h2>还没有本地看板数据</h2><p>先启动 Hive，再双击项目中的 <code>infra/export-dashboard.cmd</code> 生成本地汇总。</p></div>
+      <div id="dashboard" hidden>
+        <section id="overview" class="page" aria-label="经营概览">
+          <div id="overview-kpis" class="kpi-grid"></div>
+          <div class="two-col"><article class="panel"><div class="panel-head"><div><div class="section-kicker">ACQUISITION</div><h2>渠道获客走势</h2><p>按首次接触月归组，截至所选日期可见的签约。</p></div><span class="pill">月度</span></div><div id="overview-channel-chart"></div></article>
+          <article class="panel"><div class="panel-head"><div><div class="section-kicker">RETENTION</div><h2>次月留存</h2><p>当月活跃的商家中，次月仍活跃的比例。</p></div><span class="pill pill-warm">演示</span></div><div id="overview-retention-chart"></div><p class="footnote">次月不完整时留空。跨月份不能直接平均比例。</p></article></div>
+          <article class="panel guide"><div><div class="section-kicker">READING GUIDE</div><h2>如何理解这份数据</h2></div><div class="guide-grid"><p><strong>先看分母</strong><br>渠道按首次接触月分组；激活率仅包含观察满 30 天的商家。</p><p><strong>注意时间</strong><br>历史回看不会提前看到之后的签约和送达状态。</p><p><strong>保留边界</strong><br>订单未匹配不等于未经营；商品金额不等于平台收入。</p></div></article>
+        </section>
+        <section id="channels" class="page" hidden><div class="section-intro"><div><div class="section-kicker">01 / ACQUISITION</div><h2>哪些渠道带来更多签约？</h2><p>按渠道汇总首次接触线索。累计签约率由合计分子和分母重新计算。</p></div></div><div id="channel-kpis" class="kpi-grid compact"></div><div class="two-col"><article class="panel"><div class="panel-head"><div><h2>渠道线索量</h2><p>空渠道与原值 unknown 统一归入未知。</p></div></div><div id="channel-chart"></div></article><article class="panel"><div class="panel-head"><div><h2>渠道明细</h2><p>按线索量展示各渠道的累计结果。</p></div></div><div id="channel-table" class="table-wrap"></div></article></div></section>
+        <section id="sales" class="page" hidden><div class="section-intro"><div><div class="section-kicker">02 / SALES</div><h2>销售成交与周期</h2><p>按签约月与销售代表统计；缺失或负周期不参与周期计算。</p></div></div><div id="sales-kpis" class="kpi-grid compact"></div><article class="panel"><div class="panel-head"><div><h2>月度签约</h2><p>这里展示签约商家数，不计算个人转化率。</p></div></div><div id="sales-chart"></div></article><article class="panel"><div class="panel-head"><div><h2>销售代表明细</h2><p>中位数按组计算，跨组时不能直接平均。</p></div></div><div id="sales-table" class="table-wrap"></div></article></section>
+        <section id="activation" class="page" hidden><div class="section-intro"><div><div class="section-kicker">03 / ACTIVATION</div><h2>签约后 30 天可见激活</h2><p>只在观察满 30 天的商家中，统计窗口内有可见有效首单的数量。</p></div><span class="pill pill-warm">演示假设</span></div><div id="activation-kpis" class="kpi-grid compact"></div><div class="two-col"><article class="panel"><div class="panel-head"><div><h2>签约月份与可见首单</h2><p>最终状态为 delivered，且送达时间在统计日内可见。</p></div></div><div id="activation-chart"></div></article><article class="panel"><div class="panel-head"><div><h2>观察窗口</h2><p>观察不足不代表没有经营。</p></div></div><div id="activation-explain"></div></article></div><article class="panel"><div class="panel-head"><div><h2>月份 × 渠道</h2><p>分母为零时，比例留空。</p></div></div><div id="activation-table" class="table-wrap"></div></article></section>
+        <section id="operation" class="page" hidden><div class="section-intro"><div><div class="section-kicker">04 / OPERATION & LIFECYCLE</div><h2>商家经营与次月留存</h2><p>从首次可见有效订单月补齐至最后完整月；沉默不代表永久流失。</p></div><span class="pill pill-warm">演示假设</span></div><div id="operation-kpis" class="kpi-grid compact"></div><div class="two-col"><article class="panel"><div class="panel-head"><div><h2>月活跃商家</h2><p>订单最终状态为 delivered，且在统计日已送达。</p></div></div><div id="operation-chart"></div></article><article class="panel"><div class="panel-head"><div><h2>次月留存率</h2><p>最后完整月的次月留存留空。</p></div></div><div id="retention-chart"></div></article></div><article class="panel"><div class="panel-head"><div><h2>商家月度概况</h2><p>金额为商品金额，运费单列；跨商家订单数可能重复。</p></div></div><div id="operation-table" class="table-wrap"></div></article></section>
+      </div>
+      <footer>Olist 商家 CRM 数仓 · 本地离线快照 <span id="export-time">口径与验收见项目 docs 目录</span></footer>
+    </main>
+  </div>
+</body>
+</html>
