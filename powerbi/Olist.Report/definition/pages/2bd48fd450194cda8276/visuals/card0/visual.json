@@ -23,11 +23,11 @@
                       "Entity": "Operation"
                     }
                   },
-                  "Property": "订单数"
+                  "Property": "最近可观察月"
                 }
               },
-              "queryRef": "Operation.订单数",
-              "nativeQueryRef": "订单数"
+              "queryRef": "Operation.最近可观察月",
+              "nativeQueryRef": "最近可观察月"
             }
           ]
         }

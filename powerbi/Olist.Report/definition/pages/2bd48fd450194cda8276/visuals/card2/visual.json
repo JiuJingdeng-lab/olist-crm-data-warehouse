@@ -23,11 +23,11 @@
                       "Entity": "Operation"
                     }
                   },
-                  "Property": "次月留存率"
+                  "Property": "最近月留存率"
                 }
               },
-              "queryRef": "Operation.次月留存率",
-              "nativeQueryRef": "次月留存率"
+              "queryRef": "Operation.最近月留存率",
+              "nativeQueryRef": "最近月留存率"
             }
           ]
         }

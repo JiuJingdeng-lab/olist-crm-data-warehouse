@@ -1,0 +1,55 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "rate",
+  "position": {
+    "x": 630,
+    "y": 260,
+    "z": 0,
+    "width": 600,
+    "height": 355,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CRM"
+                    }
+                  },
+                  "Property": "month"
+                }
+              },
+              "queryRef": "CRM.month",
+              "nativeQueryRef": "month"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CRM"
+                    }
+                  },
+                  "Property": "CRM留存比例"
+                }
+              },
+              "queryRef": "CRM.CRM留存比例",
+              "nativeQueryRef": "CRM留存比例"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

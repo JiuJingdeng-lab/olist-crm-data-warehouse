@@ -64,6 +64,7 @@ SELECT CAST(month_value AS DATE),seller_id,order_cnt,CAST(item_amount AS DECIMAL
        CAST('${hivevar:coverage_end}' AS DATE),CAST('${hivevar:last_complete_month}' AS DATE)
 FROM windowed;
 
+-- Stable BI interface; currently a projection without additional calculations.
 CREATE VIEW IF NOT EXISTS ads_seller_operation_month AS
 SELECT as_of_date,purchase_month,seller_id,order_cnt,item_amount,freight_amount,last_purchase_date,
  first_active_month,active_flag,prev_active_flag,seller_status,coverage_end,last_complete_month

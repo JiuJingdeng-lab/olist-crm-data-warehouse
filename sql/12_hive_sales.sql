@@ -23,6 +23,7 @@ FROM dwd_lead_conversion
 WHERE seller_id IS NOT NULL AND won_at < CAST(DATE_ADD(CAST('${hivevar:as_of_date}' AS DATE),1) AS TIMESTAMP)
 GROUP BY SUBSTR(CAST(won_at AS STRING),1,7),sr_id;
 
+-- Stable BI interface; currently a projection without additional calculations.
 CREATE VIEW IF NOT EXISTS ads_sales_month AS
 SELECT as_of_date,won_month,sr_id,signed_seller_cnt,valid_cycle_cnt,avg_cycle_days,median_cycle_days
 FROM dws_sales_month;

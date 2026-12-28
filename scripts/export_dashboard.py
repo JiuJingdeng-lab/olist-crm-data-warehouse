@@ -20,6 +20,8 @@ QUERIES = {
                   ('date','month','coverage','last_month','active','first','continuous','returning','silent','orders','amount','freight'), {'active','first','continuous','returning','silent','orders','amount','freight'}),
     'lifecycle': ("SELECT as_of_date,purchase_month,active_seller_cnt,retained_cnt,retention_rate,coverage_end,last_complete_month FROM olist_crm.ads_lifecycle_month",
                   ('date','month','active','retained','rate','coverage','last_month'), {'active','retained','rate'}),
+    'crm_retention': ("SELECT as_of_date,purchase_month,channel_code,active_seller_cnt,retained_cnt,retention_rate,coverage_end,last_complete_month FROM olist_crm.ads_crm_channel_retention_month",
+                      ('date','month','code','active','retained','rate','coverage','last_month'), {'active','retained','rate'}),
 }
 
 
@@ -44,7 +46,7 @@ def build_snapshots(feeds):
         available = {row['date'] for row in feeds[name] if row['date']}
         dates = available if dates is None else dates & available
     if not dates:
-        raise ValueError('No cutoff has data in all five report views')
+        raise ValueError('No cutoff has data in all report views')
     return {'snapshots': {day: {name: [r for r in feeds[name] if r['date'] == day]
                                  for name in QUERIES} for day in sorted(dates)}}
 

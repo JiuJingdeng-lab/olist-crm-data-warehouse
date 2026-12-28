@@ -58,6 +58,8 @@ flowchart LR
       A3["ads_activation_month<br/>商家激活"]
       A4["ads_seller_operation_month<br/>商家经营"]
       A5["ads_lifecycle_month<br/>商家留存"]
+      A6["ads_crm_seller_month →<br/>ads_crm_channel_retention_month<br/>签约商家渠道留存"]
+      A7["ads_lead_cycle_anomalies<br/>签约周期异常"]
     end
     R1 --> O1
     R2 --> O2
@@ -69,26 +71,35 @@ flowchart LR
     W1 --> A1
     W2 --> A2
     W3 --> A3
-    W4 --> A4 & A5
+    W4 --> A4 & A5 & A6
+    D1 --> A6 & A7
     DIM --> A1 & A3
   end
   HDFS --> R1 & R2
-  A1 & A2 & A3 & A4 & A5 --> EXPORT["导出聚合数据<br/>本地演示看板"]
+  A1 & A2 & A3 & A4 & A5 & A6 --> EXPORT["导出聚合数据<br/>本地演示看板"]
 ```
 
 - `raw_` 外部表负责读取 HDFS 文件；ODS 表保留源字段、采集批次及来源文件。DWD 线索明细每行代表一条线索，订单商品明细每行代表一条订单商品记录。
-- ADS 当前是 Hive 视图；本地看板和 Power BI 原型读取导出的聚合数据。Power BI 原型可显示三个页面，但界面刷新曾报循环引用，根因尚未确认，尚不能视为稳定交付。
+- ADS 当前是 Hive 视图；本地看板和 Power BI 原型读取导出的聚合数据。Power BI 原型可显示四个页面，但界面刷新曾报循环引用，根因尚未确认，尚不能视为稳定交付。
 - 激活、商家经营与留存依赖交易数据覆盖完整性的假设；当前覆盖边界未经确认，结果仅供口径演示。
 
 ## Power BI 报表原型
 
-基于截至 **2018-12-31** 的 ADS 聚合结果制作了三个页面：渠道分析、销售签约、商家月度经营。以下为 Power BI Desktop 的实际截图。原型目前是固定截止日快照；经营页依赖未经证实的交易数据完整性假设，仅作演示。
+基于截至 **2018-12-31** 的 ADS 聚合结果制作了四个页面：渠道分析、销售签约、全平台商家月度经营、CRM 签约商家经营。以下为 Power BI Desktop 的实际截图。原型目前是固定截止日快照；经营页依赖未经证实的交易数据完整性假设，仅作演示。
 
-| 渠道分析 | 销售签约 | 商家经营（示例） |
-|---|---|---|
-| [查看截图](docs/images/powerbi-channel.png) | [查看截图](docs/images/powerbi-sales.png) | [查看截图](docs/images/powerbi-operation.png) |
+| 渠道分析 | 销售签约 | 全平台经营（示例） | CRM 签约商家（示例） |
+|---|---|---|---|
+| [查看截图](docs/images/powerbi-channel.png) | [查看截图](docs/images/powerbi-sales.png) | [查看截图](docs/images/powerbi-operation.png) | [查看截图](docs/images/powerbi-crm.png) |
 
 [Power BI 项目文件与说明](powerbi/README.md)。仓库只保存报表和模型定义，不包含导出的数据、Power BI 数据缓存或个人本地设置。**Power BI 界面刷新曾提示循环引用，原因尚未确认**；模型接口曾成功载入并展示数据，但尚未证明重新打开后可稳定刷新。
+
+### 关键口径与数据陷阱
+
+- 线索 → 签约关联保留未签约线索；签约周期为负的 1 条记录不参与周期计算，另用 `ads_lead_cycle_anomalies` 提供异常明细，不更改源数据。
+- 订单商品是一对多明细；商家订单计数按商家、月份对订单编号去重，跨商家相加不可视作全平台去重订单数。
+- 全平台经营与 CRM 签约商家分开展示。CRM 口径只纳入截至统计日已经签约且当月活跃的商家，并从签约后的第一个完整月开始统计，不把签约前订单解释成签约后行为。已签约但从未产生有效订单的商家不会出现在活跃留存分母。
+- 2018-09-01 交易覆盖边界未经证实；时间窗口不足和未知次月留存不计为 0。销售线索只覆盖至 2018-05，后续签约周期受到样本组成影响，不能据此判断销售效率变化。
+- 两个 ADS 视图 `ads_sales_month` 与 `ads_seller_operation_month` 当前主要是稳定报表接口，不做额外转换；需要性能或层次精简时可评估合并。
 
 ## 3. 项目计划
 

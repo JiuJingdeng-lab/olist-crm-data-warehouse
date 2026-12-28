@@ -1,0 +1,62 @@
+table CRM
+	lineageTag: 1c9a673a-2c88-497f-b73a-11ecc4b51bd1
+
+	column month
+		dataType: string
+		lineageTag: 7ae89257-3dfd-4970-81f1-331ed5ca843e
+		summarizeBy: none
+		sourceColumn: month
+
+	column code
+		dataType: string
+		lineageTag: 33e6d156-0bc0-4cd0-ab5c-ca0b5320314d
+		summarizeBy: none
+		sourceColumn: code
+
+	column active
+		dataType: int64
+		lineageTag: 3265acf6-5d7d-402a-a15d-523dbd5265d0
+		summarizeBy: none
+		sourceColumn: active
+
+	column retained
+		dataType: int64
+		lineageTag: 38e1ce29-d4b2-4f33-af7f-b127ea5c14bd
+		summarizeBy: none
+		sourceColumn: retained
+
+	measure CRM活跃商家 = SUM(CRM[active])
+		formatString: #,0
+		lineageTag: 7c2fbb8c-021b-48f5-b4aa-99fed528ea56
+
+	measure CRM次月留存 = SUM(CRM[retained])
+		formatString: #,0
+		lineageTag: 593c6912-28cb-414e-ba13-e781213a6cc0
+
+	measure CRM留存比例 = VAR Eligible = CALCULATE(SUM(CRM[active]), FILTER(CRM, NOT ISBLANK(CRM[retained]))) RETURN IF(Eligible >= 10, DIVIDE(SUM(CRM[retained]), Eligible), BLANK())
+		formatString: 0.00%
+		lineageTag: ef42d7fa-aa36-4606-ba05-499645d6987c
+
+	measure CRM最近可观察月 = MAXX(FILTER(ALL(CRM[month]), NOT ISBLANK(CALCULATE(SUM(CRM[retained])))), CRM[month])
+		lineageTag: 0692e634-4a76-494d-88cf-293d0d677a0e
+
+	measure CRM最近月活跃 = VAR m = [CRM最近可观察月] RETURN CALCULATE([CRM活跃商家], CRM[month] = m)
+		formatString: #,0
+		lineageTag: 8ef731a6-a68d-4c1f-a55f-c0d118868524
+
+	measure CRM最近月留存率 = VAR m = [CRM最近可观察月] RETURN CALCULATE([CRM留存比例], CRM[month] = m)
+		formatString: 0.00%
+		lineageTag: 5396782a-dad9-4c76-8ba6-3aa6ba93fe76
+
+
+	partition CRM = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\PowerBIData\CRM.csv"), [Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Headers, {{"month", type text}, {"code", type text}, {"active", Int64.Type}, {"retained", Int64.Type}}, "en-US")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table

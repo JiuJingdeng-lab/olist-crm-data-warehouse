@@ -1,11 +1,11 @@
 # 本地看板使用说明
 
-这是本机离线演示页面，不是联网服务。看板包含概览、渠道获客、销售成交、商家激活、经营与留存五个页面。右上角选择统计截止日；只展示五份报表都有数据的截止日。页面底部显示导出时间，数据不是实时更新。
+这是本机离线演示页面，不是联网服务。看板包含概览、渠道获客、销售成交、商家激活、经营与留存五个页面。右上角选择统计截止日；只展示六份报表视图都有数据的截止日（第六份供 Power BI 使用）。页面底部显示导出时间，数据不是实时更新。
 
 ## 打开和刷新
 
 1. 双击 `infra/start-crm.cmd`，等待 Hive 启动并显示 `HIVE OK`。
-2. 双击 `infra/export-dashboard.cmd`。脚本从 Hive 五个报表视图读取汇总，成功后自动打开 `dashboard/index.html`。正常需要几十秒；失败时不会覆盖上一次成功导出的数据。
+2. 双击 `infra/export-dashboard.cmd`。脚本从 Hive 六个报表视图读取汇总，包括 CRM 渠道留存，成功后自动打开 `dashboard/index.html`。正常需要几十秒；失败时不会覆盖上一次成功导出的数据。
 3. 如果报表已经重新生成，需再次执行第 2 步，浏览器中的看板才会更新。已有导出文件时，直接打开 `dashboard/index.html` 也能查看上次离线快照。
 
 可用 `infra/build-channel.cmd`、`infra/build-sales.cmd`、`infra/build-activation.cmd`、`infra/build-seller-operation.cmd` 分别刷新某个统计日。最后两个脚本需要显式输入交易覆盖边界和/或最后完整月。输入同一统计日会替换对应报表的该日分区，其他日期保留。
@@ -18,4 +18,4 @@
 
 ## 技术与验证
 
-`scripts/export_dashboard.py` 运行 Hive 查询并生成本地数据；`dashboard/index.html`、`style.css`、`app.js` 是无外部依赖的静态页面。单元测试覆盖空值、输出格式及多报表共同截止日；本地浏览器已检查导航、截止日切换与关键指标。五份视图的独立源数据复核见各报表说明。
+`scripts/export_dashboard.py` 运行 Hive 查询并生成本地数据；`dashboard/index.html`、`style.css`、`app.js` 是无外部依赖的静态页面。单元测试覆盖空值、输出格式及多报表共同截止日；本地浏览器已检查导航、截止日切换与关键指标。各视图的独立源数据复核见各报表说明；CRM 渠道留存另有 `tests/verify_crm_channel_retention.py`。

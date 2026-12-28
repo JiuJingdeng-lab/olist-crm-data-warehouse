@@ -2,6 +2,7 @@ model Model
 	culture: zh-CN
 	defaultPowerBIDataSourceVersion: powerBI_V3
 	sourceQueryCulture: zh-CN
+	maxParallelismPerRefresh: 1
 	dataAccessOptions
 		returnErrorValuesAsNull
 
@@ -12,3 +13,4 @@ annotation PBI_ProTooling = ["DevMode"]
 ref table Channels
 ref table Sales
 ref table Operation
+ref table CRM

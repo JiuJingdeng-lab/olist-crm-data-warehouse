@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "channel_filter",
+  "position": {
+    "x": 935,
+    "y": 115,
+    "z": 0,
+    "width": 290,
+    "height": 110,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CRM"
+                    }
+                  },
+                  "Property": "code"
+                }
+              },
+              "queryRef": "CRM.code",
+              "nativeQueryRef": "渠道",
+              "active": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

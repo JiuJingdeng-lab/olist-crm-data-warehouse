@@ -13,9 +13,21 @@ table Operation
 		formatString: #,0
 		lineageTag: d14257c2-5f79-4d26-8fb8-7eabd87a0459
 
-	measure 次月留存率 = DIVIDE(SUM(Operation[retained]), SUM(Operation[retention_base]))
+	measure 次月留存率 = IF(SUM(Operation[retention_base]) >= 30, DIVIDE(SUM(Operation[retained]), SUM(Operation[retention_base])), BLANK())
 		formatString: 0.00%
 		lineageTag: a8ffa8b6-ae0b-4615-969e-8b3a192eaba8
+
+
+	measure 最近可观察月 = MAXX(FILTER(ALL(Operation[month]), NOT ISBLANK(CALCULATE(SUM(Operation[retained])))), Operation[month])
+		lineageTag: 4f28ef90-89dd-4c0e-b259-f0085ef987b3
+
+	measure 最近月留存商家 = VAR LastMonth = [最近可观察月] RETURN CALCULATE(SUM(Operation[retained]), Operation[month] = LastMonth)
+		formatString: #,0
+		lineageTag: eaadfdfc-80ee-4305-a76c-abd32a05b0ce
+
+	measure 最近月留存率 = VAR LastMonth = [最近可观察月] RETURN CALCULATE([次月留存率], Operation[month] = LastMonth)
+		formatString: 0.00%
+		lineageTag: e2b5c231-0b16-46e9-94d9-789aa49f30b0
 
 	column month
 		dataType: string

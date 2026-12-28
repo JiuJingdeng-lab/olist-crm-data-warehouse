@@ -23,11 +23,11 @@
                       "Entity": "Operation"
                     }
                   },
-                  "Property": "次月留存商家"
+                  "Property": "最近月留存商家"
                 }
               },
-              "queryRef": "Operation.次月留存商家",
-              "nativeQueryRef": "次月留存商家"
+              "queryRef": "Operation.最近月留存商家",
+              "nativeQueryRef": "最近月留存商家"
             }
           ]
         }
