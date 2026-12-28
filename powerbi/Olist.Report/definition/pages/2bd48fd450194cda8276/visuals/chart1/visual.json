@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "chart1",
+  "position": {
+    "x": 630,
+    "y": 260,
+    "z": 0,
+    "height": 355,
+    "width": 560,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Operation"
+                    }
+                  },
+                  "Property": "month"
+                }
+              },
+              "queryRef": "Operation.month",
+              "nativeQueryRef": "month",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Operation"
+                    }
+                  },
+                  "Property": "次月留存率"
+                }
+              },
+              "queryRef": "Operation.次月留存率",
+              "nativeQueryRef": "次月留存率"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

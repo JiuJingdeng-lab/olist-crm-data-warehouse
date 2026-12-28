@@ -1,0 +1,56 @@
+table Sales
+	lineageTag: 36ab4b40-d05c-4485-9f04-69447b13898b
+
+	measure 签约商家 = SUM(Sales[signed])
+		formatString: #,0
+		lineageTag: 2b690c6f-3b7a-4683-9407-6510c99bc9bb
+
+	measure 有效周期数 = SUM(Sales[valid])
+		formatString: #,0
+		lineageTag: be62495d-2d0e-4047-82a5-926d6810d805
+
+	measure 平均签约天数 = DIVIDE(SUMX(Sales, Sales[average] * Sales[valid]), [有效周期数])
+		formatString: 0.0
+		lineageTag: 01f1eb51-39d3-4c04-99c9-3f0831444d9f
+
+	column month
+		dataType: string
+		lineageTag: 23c0c0b0-df3b-46f9-81dc-c839d4b9131f
+		summarizeBy: none
+		sourceColumn: month
+
+	column rep
+		dataType: string
+		lineageTag: ff6b3f3e-6110-4bdf-add6-31aec91f75de
+		summarizeBy: none
+		sourceColumn: rep
+
+	column signed
+		dataType: int64
+		lineageTag: 804ae95b-ec73-4970-8ecc-3ae63412aa57
+		summarizeBy: none
+		sourceColumn: signed
+
+	column valid
+		dataType: int64
+		lineageTag: 3619b6e7-e403-4bf3-b65f-ea7ed5abdf8d
+		summarizeBy: none
+		sourceColumn: valid
+
+	column average
+		dataType: double
+		lineageTag: 16ee1154-d89a-4c35-8af4-5a581e7abb82
+		summarizeBy: none
+		sourceColumn: average
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\PowerBIData\Sales.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Headers, {{"month", type text}, {"rep", type text}, {"signed", Int64.Type}, {"valid", Int64.Type}, {"average", type number}}, "en-US")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,14 @@
+model Model
+	culture: zh-CN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: zh-CN
+	dataAccessOptions
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Channels","Sales","Operation"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Channels
+ref table Sales
+ref table Operation

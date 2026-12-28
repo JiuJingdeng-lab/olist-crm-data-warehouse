@@ -1,0 +1,50 @@
+table Channels
+	lineageTag: c932c0a4-3611-48d7-a366-d39e1a9e18f9
+
+	measure 线索数 = SUM(Channels[leads])
+		formatString: #,0
+		lineageTag: 359baceb-ed70-43db-bdb3-12074c55178a
+
+	measure 签约数 = SUM(Channels[wins])
+		formatString: #,0
+		lineageTag: bfa76ad3-3df3-4353-b545-5232f54305e6
+
+	measure 签约比例 = DIVIDE([签约数], [线索数])
+		formatString: 0.00%
+		lineageTag: 3e53f3c0-f264-4d08-81a4-4f7b69c4b092
+
+	column month
+		dataType: string
+		lineageTag: fa83a6e0-4e85-4fdf-8bc6-2a94d3dab2d0
+		summarizeBy: none
+		sourceColumn: month
+
+	column name
+		dataType: string
+		lineageTag: 778161bc-ebe3-4fdd-92b3-751a0ba7ac3c
+		summarizeBy: none
+		sourceColumn: name
+
+	column leads
+		dataType: int64
+		lineageTag: 83129040-ef31-4025-8897-3b0de2c4464c
+		summarizeBy: none
+		sourceColumn: leads
+
+	column wins
+		dataType: int64
+		lineageTag: e95db49a-765f-479d-bdd3-d1940926e866
+		summarizeBy: none
+		sourceColumn: wins
+
+	partition Channels = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\PowerBIData\channels_20181231.csv"), [Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Headers, {{"month", type text}, {"name", type text}, {"leads", Int64.Type}, {"wins", Int64.Type}}, "en-US")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,60 @@
+table Operation
+	lineageTag: a427406c-0752-470e-996a-bff2165a34d8
+
+	measure 经营商家 = SUM(Operation[active])
+		formatString: #,0
+		lineageTag: 03bfd702-e088-4cdd-a15f-f4606b76df30
+
+	measure 订单数 = SUM(Operation[orders])
+		formatString: #,0
+		lineageTag: 68682488-42f0-4122-ad3b-2d54e36e4209
+
+	measure 次月留存商家 = SUM(Operation[retained])
+		formatString: #,0
+		lineageTag: d14257c2-5f79-4d26-8fb8-7eabd87a0459
+
+	measure 次月留存率 = DIVIDE(SUM(Operation[retained]), SUM(Operation[retention_base]))
+		formatString: 0.00%
+		lineageTag: a8ffa8b6-ae0b-4615-969e-8b3a192eaba8
+
+	column month
+		dataType: string
+		lineageTag: 8df8b752-b17a-442b-9bde-4faea8826f5d
+		summarizeBy: none
+		sourceColumn: month
+
+	column active
+		dataType: int64
+		lineageTag: e33d9f84-af4e-4872-9bc6-3b530faf6053
+		summarizeBy: none
+		sourceColumn: active
+
+	column orders
+		dataType: int64
+		lineageTag: 116c2aef-e6b0-43cf-a096-b569fb1626c3
+		summarizeBy: none
+		sourceColumn: orders
+
+	column retained
+		dataType: int64
+		lineageTag: 4ae2c3be-bfd2-4feb-a682-bb99568fa95b
+		summarizeBy: none
+		sourceColumn: retained
+
+	column retention_base
+		dataType: int64
+		lineageTag: 460663bd-bb5e-4168-b4e9-35d4b0da8265
+		summarizeBy: none
+		sourceColumn: retention_base
+
+	partition Operation = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\PowerBIData\Operation.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Headers, {{"month", type text}, {"active", Int64.Type}, {"orders", Int64.Type}, {"retained", Int64.Type}, {"retention_base", Int64.Type}}, "en-US")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table

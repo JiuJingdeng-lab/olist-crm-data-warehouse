@@ -24,3 +24,7 @@ dashboard/data.js
 
 # Jupyter临时文件
 .ipynb_checkpoints/
+
+# Power BI 本地缓存、设置及导出数据
+**/.pbi/
+powerbi/*.csv

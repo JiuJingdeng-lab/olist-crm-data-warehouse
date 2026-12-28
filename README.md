@@ -23,6 +23,73 @@ CRM 数据仓库，支持招商部门、销售部门及商家运营部门的数�
 
 将两套数据的 CSV 解压到 `data/raw/` 下，保留每张表一份文件。在安装了 pandas 的环境中，从项目根目录运行 `python scripts/profile_olist.py` 可重新生成上述三份文档。
 
+## 数仓分层与数据流
+
+下面展示当前实际实现：公开 CSV 导入 MySQL，模拟业务数据库；DataX 将四张表采集到 HDFS，Hive 读取文件并分层处理。箭头表示数据来源与处理方向，DIM 不要求经过 DWD 或 DWS 才能被使用。
+
+```mermaid
+flowchart LR
+  CSV["公开 CSV<br/>线索 · 签约 · 订单 · 订单商品"] --> MYSQL["MySQL · olist_crm<br/>marketing_qualified_leads<br/>closed_deals<br/>orders<br/>order_items"]
+  MYSQL -->|DataX 全量采集| HDFS["HDFS 文本文件<br/>按表与采集批次存放"]
+  subgraph HIVE["Hive 数仓"]
+    direction LR
+    subgraph RAW["读取层 · 外部表"]
+      R1["raw_marketing_qualified_leads<br/>raw_closed_deals"]
+      R2["raw_orders<br/>raw_order_items"]
+    end
+    subgraph ODS["ODS · 原始数据"]
+      O1["ods_marketing_qualified_leads<br/>ods_closed_deals"]
+      O2["ods_orders<br/>ods_order_items"]
+    end
+    DIM["DIM · 渠道维表<br/>dim_channel"]
+    subgraph DWD["DWD · 明细"]
+      D1["dwd_lead_conversion<br/>线索签约明细"]
+      D2["dwd_order_item<br/>订单商品明细"]
+    end
+    subgraph DWS["DWS · 汇总"]
+      W1["dws_channel_cohort_month<br/>渠道月度"]
+      W2["dws_sales_month<br/>销售月度"]
+      W3["dws_activation_month<br/>商家激活"]
+      W4["dws_seller_month<br/>商家月度经营"]
+    end
+    subgraph ADS["ADS · 报表视图"]
+      A1["ads_channel_conversion_month<br/>渠道转化"]
+      A2["ads_sales_month<br/>销售月度"]
+      A3["ads_activation_month<br/>商家激活"]
+      A4["ads_seller_operation_month<br/>商家经营"]
+      A5["ads_lifecycle_month<br/>商家留存"]
+    end
+    R1 --> O1
+    R2 --> O2
+    O1 --> DIM
+    O1 --> D1
+    O2 --> D2
+    D1 --> W1 & W2 & W3
+    D2 --> W3 & W4
+    W1 --> A1
+    W2 --> A2
+    W3 --> A3
+    W4 --> A4 & A5
+    DIM --> A1 & A3
+  end
+  HDFS --> R1 & R2
+  A1 & A2 & A3 & A4 & A5 --> EXPORT["导出聚合数据<br/>本地演示看板"]
+```
+
+- `raw_` 外部表负责读取 HDFS 文件；ODS 表保留源字段、采集批次及来源文件。DWD 线索明细每行代表一条线索，订单商品明细每行代表一条订单商品记录。
+- ADS 当前是 Hive 视图；本地看板和 Power BI 原型读取导出的聚合数据。Power BI 原型可显示三个页面，但界面刷新曾报循环引用，根因尚未确认，尚不能视为稳定交付。
+- 激活、商家经营与留存依赖交易数据覆盖完整性的假设；当前覆盖边界未经确认，结果仅供口径演示。
+
+## Power BI 报表原型
+
+基于截至 **2018-12-31** 的 ADS 聚合结果制作了三个页面：渠道分析、销售签约、商家月度经营。以下为 Power BI Desktop 的实际截图。原型目前是固定截止日快照；经营页依赖未经证实的交易数据完整性假设，仅作演示。
+
+| 渠道分析 | 销售签约 | 商家经营（示例） |
+|---|---|---|
+| [查看截图](docs/images/powerbi-channel.png) | [查看截图](docs/images/powerbi-sales.png) | [查看截图](docs/images/powerbi-operation.png) |
+
+[Power BI 项目文件与说明](powerbi/README.md)。仓库只保存报表和模型定义，不包含导出的数据、Power BI 数据缓存或个人本地设置。**Power BI 界面刷新曾提示循环引用，原因尚未确认**；模型接口曾成功载入并展示数据，但尚未证明重新打开后可稳定刷新。
+
 ## 3. 项目计划
 
 - [x] 项目选题与可行性分析

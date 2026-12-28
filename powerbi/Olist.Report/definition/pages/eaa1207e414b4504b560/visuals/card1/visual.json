@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "card1",
+  "position": {
+    "x": 330,
+    "y": 115,
+    "z": 0,
+    "width": 260,
+    "height": 110,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales"
+                    }
+                  },
+                  "Property": "有效周期数"
+                }
+              },
+              "queryRef": "Sales.有效周期数",
+              "nativeQueryRef": "有效周期数"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
