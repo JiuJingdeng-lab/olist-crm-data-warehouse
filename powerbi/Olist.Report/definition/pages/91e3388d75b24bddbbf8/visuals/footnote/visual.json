@@ -3,10 +3,10 @@
   "name": "footnote",
   "position": {
     "x": 40,
-    "y": 644,
+    "y": 650,
     "z": 0,
-    "width": 1150,
-    "height": 45,
+    "width": 1190,
+    "height": 40,
     "tabOrder": 0
   },
   "visual": {
@@ -19,7 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "渠道比例为截至 2018-12-31 累计签约数 ÷ 线索数；各批次观察期不同，无成本数据，不能直接判断投放回报。"
+                    "value": "签约比例观察期不同；缺少渠道成本，无法计算投放回报。",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "9pt",
+                      "color": "#64748B"
+                    }
                   }
                 ]
               }

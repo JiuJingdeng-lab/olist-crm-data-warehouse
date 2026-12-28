@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "subtitle",
   "position": {
-    "x": 35,
-    "y": 58,
+    "x": 40,
+    "y": 62,
     "z": 0,
-    "width": 1150,
-    "height": 42,
+    "width": 820,
+    "height": 38,
     "tabOrder": 0
   },
   "visual": {
@@ -19,7 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "按月统计已送达订单；数据截止 2018 年 8 月，留存率分母不足 30 的月份不展示。"
+                    "value": "按月查看有效订单商家及次月留存（示例）",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10.5pt",
+                      "color": "#64748B"
+                    }
                   }
                 ]
               }

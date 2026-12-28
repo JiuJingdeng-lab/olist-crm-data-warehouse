@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "subtitle",
   "position": {
-    "x": 35,
-    "y": 58,
+    "x": 40,
+    "y": 62,
     "z": 0,
-    "width": 1150,
-    "height": 40,
+    "width": 820,
+    "height": 38,
     "tabOrder": 0
   },
   "visual": {
@@ -19,7 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "签约后的首个完整月起，统计有已送达订单商家的次月经营情况。"
+                    "value": "从签约后的首个完整月观察商家经营（示例）",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10.5pt",
+                      "color": "#64748B"
+                    }
                   }
                 ]
               }

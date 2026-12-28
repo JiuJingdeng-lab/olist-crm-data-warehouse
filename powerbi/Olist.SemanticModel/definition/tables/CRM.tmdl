@@ -7,7 +7,7 @@ table CRM
 		summarizeBy: none
 		sourceColumn: month
 
-	column code
+	column 获客渠道
 		dataType: string
 		lineageTag: 33e6d156-0bc0-4cd0-ab5c-ca0b5320314d
 		summarizeBy: none
@@ -55,8 +55,9 @@ table CRM
 				let
 				    Source = Csv.Document(File.Contents("D:\PowerBIData\CRM.csv"), [Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    Types = Table.TransformColumnTypes(Headers, {{"month", type text}, {"code", type text}, {"active", Int64.Type}, {"retained", Int64.Type}}, "en-US")
+				    Types = Table.TransformColumnTypes(Headers, {{"month", type text}, {"code", type text}, {"active", Int64.Type}, {"retained", Int64.Type}}, "en-US"),
+				    MonthDisplay = Table.TransformColumns(Types, {{"month", each if _ = null then null else Text.Start(_, 7), type text}})
 				in
-				    Types
+				    MonthDisplay
 
 	annotation PBI_ResultType = Table

@@ -3,10 +3,10 @@
   "name": "footnote",
   "position": {
     "x": 40,
-    "y": 644,
+    "y": 650,
     "z": 0,
-    "width": 1150,
-    "height": 55,
+    "width": 1190,
+    "height": 40,
     "tabOrder": 0
   },
   "visual": {
@@ -19,7 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "全平台商家，非仅 CRM 签约商家。2018-09-01 覆盖边界未经证实；最近可观察月指可计算次月留存的最后月份。"
+                    "value": "交易覆盖边界未确认；留存分母少于 30 的月份不展示。",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "9pt",
+                      "color": "#64748B"
+                    }
                   }
                 ]
               }

@@ -3,10 +3,10 @@
   "name": "note",
   "position": {
     "x": 40,
-    "y": 644,
+    "y": 650,
     "z": 0,
-    "width": 1150,
-    "height": 45,
+    "width": 1190,
+    "height": 40,
     "tabOrder": 0
   },
   "visual": {
@@ -19,7 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "仅 CRM 签约商家，签约当月剔除；分母不足 10 不显示比例。覆盖完整性假设未经证实，不代表因果或渠道 ROI。"
+                    "value": "仅含签约且当月活跃商家；覆盖边界未确认，分母少于 10 不展示。",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "9pt",
+                      "color": "#64748B"
+                    }
                   }
                 ]
               }

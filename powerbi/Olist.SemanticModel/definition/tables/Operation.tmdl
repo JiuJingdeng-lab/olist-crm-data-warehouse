@@ -65,8 +65,9 @@ table Operation
 				let
 				    Source = Csv.Document(File.Contents("D:\PowerBIData\Operation.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    Types = Table.TransformColumnTypes(Headers, {{"month", type text}, {"active", Int64.Type}, {"orders", Int64.Type}, {"retained", Int64.Type}, {"retention_base", Int64.Type}}, "en-US")
+				    Types = Table.TransformColumnTypes(Headers, {{"month", type text}, {"active", Int64.Type}, {"orders", Int64.Type}, {"retained", Int64.Type}, {"retention_base", Int64.Type}}, "en-US"),
+				    MonthDisplay = Table.TransformColumns(Types, {{"month", each if _ = null then null else Text.Start(_, 7), type text}})
 				in
-				    Types
+				    MonthDisplay
 
 	annotation PBI_ResultType = Table

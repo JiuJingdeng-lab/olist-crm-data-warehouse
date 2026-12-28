@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "title",
   "position": {
-    "x": 35,
-    "y": 15,
+    "x": 40,
+    "y": 12,
     "z": 0,
-    "width": 1150,
-    "height": 42,
+    "width": 820,
+    "height": 48,
     "tabOrder": 0
   },
   "visual": {
@@ -19,7 +19,13 @@
               {
                 "textRuns": [
                   {
-                    "value": "商家月度经营（示例）｜截至 2018-12-31"
+                    "value": "全平台商家经营",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "20pt",
+                      "color": "#1E293B",
+                      "fontWeight": "bold"
+                    }
                   }
                 ]
               }

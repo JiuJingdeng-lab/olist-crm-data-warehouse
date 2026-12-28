@@ -26,6 +26,23 @@ class DashboardExportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             module.build_snapshots({name: [] for name in module.QUERIES})
 
+    def test_batch_parser_checks_order_and_converts_each_feed(self):
+        queries = {'a': ('SELECT 1', ('date', 'value'), {'value'}),
+                   'b': ('SELECT 2', ('date', 'value'), {'value'})}
+        text = '__OLIST_FEED_a__\n2018-01-01\t0\n__OLIST_FEED_b__\n2018-01-01\tNULL\n'
+        rows = module.parse_batched_feeds(text, queries)
+        self.assertEqual(rows['a'][0]['value'], 0.0)
+        self.assertIsNone(rows['b'][0]['value'])
+        with self.assertRaises(ValueError):
+            module.parse_batched_feeds(text.replace('__OLIST_FEED_b__', '__OLIST_FEED_a__'), queries)
+
+    def test_batch_query_contains_each_marker_and_query(self):
+        queries = {'a': ('SELECT 1', ('value',), set()), 'b': ('SELECT 2', ('value',), set())}
+        sql = module.build_batch_query(queries)
+        self.assertIn("SELECT '__OLIST_FEED_a__';", sql)
+        self.assertIn('SELECT 1;', sql)
+        self.assertIn("SELECT '__OLIST_FEED_b__';", sql)
+
 
 if __name__ == '__main__':
     unittest.main()

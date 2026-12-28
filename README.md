@@ -13,7 +13,7 @@ CRM 数据仓库，支持招商部门、销售部门及商家运营部门的数�
 ## 2. 当前进度
 
 - 当前阶段：渠道获客、销售成交已验收；商家激活、经营和生命周期演示报表已完成独立核对。交易覆盖边界尚未确认，相关结果仅供口径演示。
-- [本地看板](docs/14_dashboard.md) · [渠道报表](docs/09_channel_report.md) · [销售报表](docs/11_sales_report.md) · [激活报表](docs/12_activation_report.md) · [经营与生命周期](docs/13_seller_operation_lifecycle.md) · [交易接入](docs/10_ecommerce_preparation.md) · [环境启动和检查](docs/08_environment.md)。
+- [本地看板](docs/14_dashboard.md) · [渠道报表](docs/09_channel_report.md) · [销售报表](docs/11_sales_report.md) · [激活报表](docs/12_activation_report.md) · [经营与生命周期](docs/13_seller_operation_lifecycle.md) · [交易接入](docs/10_ecommerce_preparation.md) · [环境启动和检查](docs/08_environment.md) · [本地调度、性能对比与复盘](docs/15_workflow_performance_review.md)。
 - [需求](docs/04_business_requirements.md) · [指标](docs/05_metric_dictionary.md) · [分层](docs/06_warehouse_layers.md) · [表结构](docs/07_table_design.md)
 - 数据限制：842 家签约商家中，380 家能匹配到签约后的订单（45.13%）。未匹配不能视为未激活。至少 36 家签约后的可观察时间不足 30 天。
 
@@ -80,7 +80,7 @@ flowchart LR
 ```
 
 - `raw_` 外部表负责读取 HDFS 文件；ODS 表保留源字段、采集批次及来源文件。DWD 线索明细每行代表一条线索，订单商品明细每行代表一条订单商品记录。
-- ADS 当前是 Hive 视图；本地看板和 Power BI 原型读取导出的聚合数据。Power BI 原型可显示四个页面，但界面刷新曾报循环引用，根因尚未确认，尚不能视为稳定交付。
+- ADS 当前是 Hive 视图；本地看板和 Power BI 原型读取导出的聚合数据。Power BI 并行刷新曾报循环引用；逐表刷新和重新打开曾通过本机检查，根因仍未确认。
 - 激活、商家经营与留存依赖交易数据覆盖完整性的假设；当前覆盖边界未经确认，结果仅供口径演示。
 
 ## Power BI 报表原型
@@ -91,7 +91,7 @@ flowchart LR
 |---|---|---|---|
 | [查看截图](docs/images/powerbi-channel.png) | [查看截图](docs/images/powerbi-sales.png) | [查看截图](docs/images/powerbi-operation.png) | [查看截图](docs/images/powerbi-crm.png) |
 
-[Power BI 项目文件与说明](powerbi/README.md)。仓库只保存报表和模型定义，不包含导出的数据、Power BI 数据缓存或个人本地设置。**Power BI 界面刷新曾提示循环引用，原因尚未确认**；模型接口曾成功载入并展示数据，但尚未证明重新打开后可稳定刷新。
+[Power BI 项目文件与说明](powerbi/README.md)。仓库只保存报表和模型定义，不包含导出的数据、Power BI 数据缓存或个人本地设置。界面逐表刷新和保存后重开已通过本机检查；先前并行刷新报错的底层原因尚未确认。截图仍需按最新报表更新。
 
 ### 关键口径与数据陷阱
 
@@ -110,16 +110,16 @@ flowchart LR
 - [x] 数据探索与质量检查
 - [x] 业务需求分析（初版）
 - [x] 指标体系建设（初版）
-- [ ] 技术选型与环境搭建
+- [x] 技术选型与环境搭建（本地初版）
 - [x] 数仓架构设计（初版）
 - [x] 维度建模（初版）
-- [ ] 数据采集与同步
-- [ ] 数仓分层开发
-- [ ] 工作流调度
-- [ ] 数据质量管理
-- [ ] 性能优化
+- [x] 数据采集与同步（本地初版）
+- [x] 数仓分层开发（本地初版）
+- [x] 工作流调度（本机已有快照的定时导出）
+- [x] 数据质量管理（本地初版）
+- [x] 性能优化（报表导出合并会话与单次对照）
 - [x] 数据可视化（本地演示初版）
-- [ ] 项目复盘
+- [x] 项目复盘（业务价值、限制与后续方向）
 
 ## 4. 数据来源
 

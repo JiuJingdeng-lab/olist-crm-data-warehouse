@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "repfilter",
   "position": {
-    "x": 935,
-    "y": 115,
+    "x": 930,
+    "y": 18,
     "z": 0,
-    "width": 290,
-    "height": 110,
+    "width": 300,
+    "height": 76,
     "tabOrder": 0
   },
   "visual": {
@@ -23,16 +23,69 @@
                       "Entity": "Sales"
                     }
                   },
-                  "Property": "rep"
+                  "Property": "销售代表"
                 }
               },
-              "queryRef": "Sales.rep",
-              "nativeQueryRef": "销售代表编号",
+              "queryRef": "Sales.销售代表",
+              "nativeQueryRef": "销售代表",
               "active": true
             }
           ]
         }
       }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "header": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'销售代表'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1E293B'"
+                    }
+                  }
+                }
+              }
+            },
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }

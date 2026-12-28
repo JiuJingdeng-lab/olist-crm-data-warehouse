@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "caption",
   "position": {
-    "x": 35,
-    "y": 58,
+    "x": 40,
+    "y": 62,
     "z": 0,
-    "width": 1150,
-    "height": 35,
+    "width": 820,
+    "height": 38,
     "tabOrder": 0
   },
   "visual": {
@@ -19,7 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "按线索首次接触月份归组；签约数为截至统计日的累计值。未知渠道包含空白及原始 unknown。"
+                    "value": "按首次接触月份与渠道查看线索及签约情况",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "10.5pt",
+                      "color": "#64748B"
+                    }
                   }
                 ]
               }

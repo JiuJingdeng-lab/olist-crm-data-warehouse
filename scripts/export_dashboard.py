@@ -40,6 +40,37 @@ def parse_tsv(text, columns, numeric):
     return rows
 
 
+def build_batch_query(queries):
+    """Read all feeds in one Beeline session; markers delimit each result."""
+    return '\n'.join(f"SELECT '__OLIST_FEED_{name}__';\n{sql};"
+                     for name, (sql, _, _) in queries.items())
+
+
+def parse_batched_feeds(text, queries):
+    """Reject missing, duplicated, or out-of-order result boundaries."""
+    names = list(queries)
+    blocks = {name: [] for name in names}
+    seen = []
+    current = None
+    for line in text.splitlines():
+        if not line.strip():
+            continue
+        if line.startswith('__OLIST_FEED_') and line.endswith('__'):
+            name = line[len('__OLIST_FEED_'):-2]
+            if len(seen) >= len(names) or name != names[len(seen)]:
+                raise ValueError('Unexpected or repeated dashboard feed boundary')
+            seen.append(name)
+            current = name
+        elif current is None:
+            raise ValueError('Data before first dashboard feed boundary')
+        else:
+            blocks[current].append(line)
+    if seen != names:
+        raise ValueError('Missing dashboard feed boundary')
+    return {name: parse_tsv('\n'.join(blocks[name]), columns, numeric)
+            for name, (_, columns, numeric) in queries.items()}
+
+
 def build_snapshots(feeds):
     dates = None
     for name in QUERIES:
@@ -63,10 +94,8 @@ def query_hive(sql):
 
 
 def main():
-    feeds = {}
-    for name, (sql, columns, numeric) in QUERIES.items():
-        print(f'Reading {name}...', flush=True)
-        feeds[name] = parse_tsv(query_hive(sql), columns, numeric)
+    print('Reading all dashboard feeds in one Hive session...', flush=True)
+    feeds = parse_batched_feeds(query_hive(build_batch_query(QUERIES)), QUERIES)
     result = build_snapshots(feeds)
     result['generated_at'] = datetime.now(timezone(timedelta(hours=8))).isoformat(timespec='seconds')
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)

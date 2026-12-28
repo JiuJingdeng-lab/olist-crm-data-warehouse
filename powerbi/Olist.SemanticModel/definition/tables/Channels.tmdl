@@ -43,8 +43,9 @@ table Channels
 				let
 				    Source = Csv.Document(File.Contents("D:\PowerBIData\channels_20181231.csv"), [Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    Types = Table.TransformColumnTypes(Headers, {{"month", type text}, {"name", type text}, {"leads", Int64.Type}, {"wins", Int64.Type}}, "en-US")
+				    Types = Table.TransformColumnTypes(Headers, {{"month", type text}, {"name", type text}, {"leads", Int64.Type}, {"wins", Int64.Type}}, "en-US"),
+				    MonthDisplay = Table.TransformColumns(Types, {{"month", each if _ = null then null else Text.Start(_, 7), type text}})
 				in
-				    Types
+				    MonthDisplay
 
 	annotation PBI_ResultType = Table
