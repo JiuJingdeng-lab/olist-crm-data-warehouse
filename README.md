@@ -61,7 +61,10 @@ flowchart TB
 | DWS | `dws_channel_cohort_month`、`dws_sales_month`、`dws_activation_month`、`dws_seller_month` |
 | ADS | `ads_channel_conversion_month`、`ads_sales_month`、`ads_activation_month`、`ads_seller_operation_month`、`ads_lifecycle_month`、`ads_crm_seller_month`、`ads_crm_channel_retention_month`、`ads_lead_cycle_anomalies` |
 
-- `raw_` 外部表负责读取 HDFS 文件；ODS 表保留源字段、采集批次及来源文件。DWD 线索明细每行代表一条线索，订单商品明细每行代表一条订单商品记录。
+- **读取与明细粒度**：`raw_` 外部表读取 HDFS 文件，ODS 保留源字段、采集批次及来源文件。`dwd_lead_conversion` 一行是一条线索，保留未签约线索；`dwd_order_item` 一行是一条订单商品记录。
+- **签约周期异常**：原始记录保留；1 条负周期不参与周期统计，并由 `ads_lead_cycle_anomalies` 视图单独列出。
+- **销售报表核对**：Python 从原始营销 CSV 独立复算两个截止日、按签约月份和销售代表划分的 147 个分组，核对签约数、有效周期数、平均值和中位数，结果与 Hive 一致。详见[销售报表说明](docs/11_sales_report.md)。
+- **签约商家留存的数据来源**：`ads_crm_seller_month` 结合商家月度汇总与线索签约明细；`ads_crm_channel_retention_month` 再基于前者计算渠道留存。
 - ADS 当前是 Hive 视图；本地看板和 Power BI 原型读取导出的聚合数据。Power BI 并行刷新曾报循环引用；逐表刷新和重新打开曾通过本机检查，根因仍未确认。
 - 激活、商家经营与留存依赖交易数据覆盖完整性的假设；当前覆盖边界未经确认，结果仅供口径演示。
 
