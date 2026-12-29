@@ -5,7 +5,7 @@
     "x": 40,
     "y": 62,
     "z": 0,
-    "width": 820,
+    "width": 550,
     "height": 38,
     "tabOrder": 0
   },
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "按签约月份与销售代表查看签约数量及周期",
+                    "value": "选择签约月份和销售代表；点击图表可联动查看",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",

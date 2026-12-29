@@ -91,7 +91,7 @@ flowchart LR
 |---|---|---|---|
 | [查看截图](docs/images/powerbi-channel.png) | [查看截图](docs/images/powerbi-sales.png) | [查看截图](docs/images/powerbi-operation.png) | [查看截图](docs/images/powerbi-crm.png) |
 
-[Power BI 项目文件与说明](powerbi/README.md)。仓库只保存报表和模型定义，不包含导出的数据、Power BI 数据缓存或个人本地设置。界面逐表刷新和保存后重开已通过本机检查；先前并行刷新报错的底层原因尚未确认。截图仍需按最新报表更新。
+[Power BI 项目文件与说明](powerbi/README.md)。仓库只保存报表和模型定义，不包含导出的数据、Power BI 数据缓存或个人本地设置。界面逐表刷新和保存后重开已通过本机检查；先前并行刷新报错的底层原因尚未确认。截图来自 Power BI Desktop 中加载的聚合数据。
 
 ### 关键口径与数据陷阱
 

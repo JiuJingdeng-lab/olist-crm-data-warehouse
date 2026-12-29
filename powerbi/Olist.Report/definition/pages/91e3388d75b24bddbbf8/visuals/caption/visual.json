@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "按首次接触月份与渠道查看线索及签约情况",
+                    "value": "选择首次接触月份；点击渠道查看联动，悬停查看指标",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",

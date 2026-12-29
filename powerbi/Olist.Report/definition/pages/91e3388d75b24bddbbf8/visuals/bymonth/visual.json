@@ -49,6 +49,38 @@
               "nativeQueryRef": "签约比例"
             }
           ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Channels"
+                    }
+                  },
+                  "Property": "线索数"
+                }
+              },
+              "queryRef": "Channels.线索数",
+              "nativeQueryRef": "线索数"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Channels"
+                    }
+                  },
+                  "Property": "签约数"
+                }
+              },
+              "queryRef": "Channels.签约数",
+              "nativeQueryRef": "签约数"
+            }
+          ]
         }
       },
       "sortDefinition": {
